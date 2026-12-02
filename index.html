@@ -125,7 +125,7 @@ textarea{width:100%;min-height:110px;font:15px/1.4 ui-monospace,monospace;border
 <header class="top band">
   <div class="wrap">
     <h1>Exam 3 Review</h1>
-    <p>BIOL 2201 A&amp;P I, Professor Tyler. Built only from the lecture slides the exam covers, in the order they were taught. 50 questions on the real exam, all multiple choice and true/false.</p>
+    <p>BIOL 2201 A&amp;P I, Professor Tyler. Built only from the lecture slides the exam covers, in the order they were taught. A classmate says most of the exam is Chapter 11. 50 questions on the real exam, all multiple choice and true/false.</p>
     <div class="scope">
       <div><b>Chapter 9</b>Slides 28 to 41 only (the rest was on Exam 2)</div>
       <div><b>Chapter 10</b>Slides only, NOT names of specific muscles</div>
@@ -209,7 +209,7 @@ const M=(c,s,q,o,e)=>Q.push({id:"q"+(++n),c,s,q,o,e,tf:false});
 const T=(c,s,q,a,e)=>Q.push({id:"q"+(++n),c,s,q,o:a?["True","False"]:["False","True"],e,tf:true});
 
 /* ---------- Chapter 9, slides 28 to 41 ---------- */
-M(9,29,"How do the slides define a muscle 'contraction'?",["The force (tension) generating action of myofibers","Any shortening of a muscle","The relaxation phase after a twitch","The release of calcium from the muscle fiber"],"Contraction = force (tension) generating action of myofibers. The fiber may shorten, stay the same length, or lengthen.");
+M(9,29,"What is a muscle 'contraction'?",["The force (tension) generating action of myofibers","Any shortening of a muscle","The relaxation phase after a twitch","The release of calcium from the muscle fiber"],"Contraction = force (tension) generating action of myofibers. The fiber may shorten, stay the same length, or lengthen.");
 M(9,29,"You hold a heavy dumbbell perfectly still with your elbow bent. What type of contraction is this?",["Isometric","Concentric","Eccentric","Tetanic"],"Isometric: force is generated but fiber length is unchanged (no movement).");
 M(9,29,"Curling a dumbbell up toward your shoulder is which type of contraction?",["Concentric","Isometric","Eccentric","Antagonistic"],"Concentric: force generated, fibers shorten.");
 M(9,29,"Slowly lowering a dumbbell back down is which type of contraction?",["Eccentric","Concentric","Isometric","Fused tetanus"],"Eccentric: force generated while the fibers lengthen.");
@@ -222,7 +222,7 @@ T(9,31,"A single stimulus achieves maximum muscle tension.",false,"A single stim
 M(9,31,"What happens when repeated stimuli arrive BEFORE the muscle fully relaxes?",["Tension increases","Tension decreases","The muscle cannot respond","The muscle switches to aerobic ATP production"],"Repeated stimuli occurring before full relaxation increase tension.");
 M(9,31,"Very frequent stimuli that produce maximum tension cause a state called:",["Tetanus","Muscle tone","Hypertrophy","The latent period"],"More frequent stimuli achieve maximum tension = tetanus.");
 M(9,31,"Tetanus can be described as:",["Unfused or fused","Concentric or eccentric","Aerobic or anaerobic","Unipennate or bipennate"],"Tetanus may be unfused or fused.");
-T(9,31,"The tension graphs for AP frequency on the slides are for single motor units.",true,"The slide notes these graphs are for single motor units.");
+T(9,31,"If a second stimulus arrives before the muscle has fully relaxed, tension climbs higher than a single twitch.",true,"Stimuli that arrive before full relaxation add together and increase tension.");
 M(9,32,"Motor unit recruitment results from:",["Increasing the strength of the signal coming from the brain","Increasing the length of the muscle fibers","Decreasing calcium in the sarcoplasmic reticulum","Muscle fibers dividing"],"Recruitment results from increasing the strength of the signal from the brain.");
 M(9,32,"The WEAKEST signals from the brain activate:",["Motor units with the fewest fibers","Motor units with the most fibers","All motor units at once","Only Type IIb fibers"],"The weakest signals activate the motor units with the fewest fibers.");
 M(9,33,"Henneman's size principle states that:",["Small motor units are recruited first, followed by increasingly larger ones","Large motor units are recruited first","All motor units are recruited at the same time","Motor unit size never affects recruitment"],"Small (few fibers) motor units first, then increasingly larger units.");
@@ -235,7 +235,7 @@ M(9,37,"ATP is produced by phosphorylation of:",["ADP","Creatine","Glucose","Myo
 M(9,38,"Which method of making ATP is used by ALL muscle fiber types for IMMEDIATE ATP?",["Direct phosphorylation by creatine phosphate","Anaerobic glycolysis","Aerobic phosphorylation","Beta oxidation"],"Creatine phosphate: immediate product, no fuel or oxygen needed. ALL fiber types use it.");
 M(9,38,"Anaerobic phosphorylation by glycolysis is:",["Very rapid, needs no oxygen, used by all fast twitch fibers (IIa, IIb)","Slow, needs oxygen, used by Type I only","Immediate, uses creatine phosphate","Only used during sleep"],"Glycolysis: very rapid, no oxygen needed, used by all fast twitch fibers (Types IIa, IIb).");
 M(9,38,"Aerobic phosphorylation is:",["Relatively slow, requires oxygen, used by oxidative fibers (Type I and IIa)","Very rapid, needs no oxygen","Used only by Type IIb fibers","The same as direct phosphorylation"],"Aerobic: relatively slow, requires oxygen, all oxidative fibers (Types I, IIa).");
-T(9,38,"Fiber type is determined by how the fiber produces ATP.",true,"Slide 38 title: fiber type is determined by how ATP is produced.");
+T(9,38,"Fiber type is determined by how the fiber produces ATP.",true,"A fiber's type is defined by how it makes its ATP.");
 M(9,39,"Type I fibers are:",["Slow oxidative: slow contractions, thinnest (weakest) fibers, high endurance","Fast glycolytic: fastest, thickest, low endurance","Fast oxidative: medium speed, pink","White fibers"],"Type I = slow oxidative, slow, thinnest, high endurance.");
 M(9,39,"Type IIa fibers are:",["Fast oxidative: medium/fast contractions, medium thickness, medium endurance, pink","Slow oxidative: high endurance, thinnest","Fast glycolytic: very pale white fibers","Fibers that never use oxygen"],"IIa = fast oxidative, medium everything, pink in color.");
 M(9,39,"Which fiber type has the FASTEST contractions, the THICKEST fibers, and LOW endurance?",["Type IIb (IIx), fast glycolytic","Type I, slow oxidative","Type IIa, fast oxidative","All types are equal"],"IIb (IIx) = fast glycolytic: fastest, thickest, low endurance.");
@@ -266,14 +266,14 @@ M(10,8,"Muscles with parallel fascicles are called:",["Fusiform","Pennate","Circ
 M(10,8,"Fusiform (parallel) muscles can be shaped like:",["A spindle or a strap","A feather with one side","A ring","A fan"],"Fusiform muscles may be spindle shaped or strap-like.");
 M(10,9,"A pennate muscle with fascicles on ONE side of the tendon is:",["Unipennate","Bipennate","Multipennate","Fusiform"],"Unipennate = unilateral.");
 M(10,9,"A pennate muscle with fascicles on BOTH sides of the central tendon is:",["Bipennate","Unipennate","Multipennate","Circular"],"Bipennate = bilateral.");
-M(10,9,"A pennate muscle with fascicles approaching the tendon from MANY directions (the slides use the deltoid as the example) is:",["Multipennate","Unipennate","Bipennate","Fusiform"],"Multipennate = multilateral, e.g., deltoid.");
+M(10,9,"A pennate muscle with fascicles approaching the tendon from MANY directions (like the deltoid) is:",["Multipennate","Unipennate","Bipennate","Fusiform"],"Multipennate = multilateral, e.g., deltoid.");
 M(10,10,"Circular muscles:",["Do not attach to bones and close off body openings like sphincters","Attach to two bones across a joint","Have a central tendon","Give the greatest range of movement"],"Circular muscles don't attach to bones; they act as sphincters (mouth, anus).");
 M(10,11,"In the body's lever systems, the FULCRUM is the:",["Joint","Bone","Muscle","Tendon"],"The joint is the fulcrum, the bones are the levers, and the muscle provides the force.");
 M(10,11,"In the body's lever systems, the LEVERS are the:",["Bones","Joints","Muscles","Nerves"],"Bones are the levers.");
 M(10,11,"What determines mechanical advantage (MA) in a lever?",["The relative length of the two lever arms","The color of the muscle","The number of nerves","The muscle's name"],"Relative length of the two arms determines MA.");
 M(10,11,"The tradeoff in a lever system is between:",["Mechanical advantage (power) and speed","Origin and insertion","Endurance and color","Flexion and extension"],"There is a tradeoff between MA and speed.");
 M(10,12,"A muscle that attaches CLOSE to the fulcrum (joint) will have:",["Low power but high speed","High power but low speed","High power and high speed","No movement"],"Close to the fulcrum = low power, high speed. Far from fulcrum = low speed, great power.");
-M(10,12,"A muscle that attaches FAR from the fulcrum (joint) will have:",["Great power but low speed","High speed but low power","No mechanical advantage","Only isometric contractions"],"Far from fulcrum = low speed, great power (the slide uses the hip adductor group as the example).");
+M(10,12,"A muscle that attaches FAR from the fulcrum (joint) will have:",["Great power but low speed","High speed but low power","No mechanical advantage","Only isometric contractions"],"Far from fulcrum = low speed, great power (for example, the hip adductor group).");
 M(10,13,"A muscle's action happens when:",["The insertion point is brought closer to the origin","The origin moves toward the insertion","The muscle pushes the bone away","The muscle lengthens on its own"],"Muscles pull in a straight line; the action is the insertion being pulled toward the origin.");
 M(10,13,"The specific action of a muscle is determined by:",["Its origin and insertion points","Its color","Its fiber type","How many nerves it has"],"Action is determined by origin and insertion (and positioning).");
 T(10,17,"There is a single convention for naming muscles.",false,"There is NO single convention for naming muscles.");
@@ -283,7 +283,7 @@ M(10,17,"'Deltoid' (triangular) and 'rhomboid' are names based on:",["Shape","Lo
 M(10,17,"The 'bi' in 'biceps' tells you about the muscle's:",["Number of origins (2 heads)","Size","Fiber direction","Action"],"Biceps = 2-headed, named for number of origins.");
 M(10,17,"Names like 'flexor', 'extensor' and 'adductor' are based on the muscle's:",["Action","Shape","Location","Size"],"These describe muscle action.");
 M(10,17,"A name like 'sternocleidomastoid' is based on the muscle's:",["Attachment points","Shape","Size","Fiber orientation"],"Named for its attachments (sternum, clavicle, mastoid process).");
-M(10,17,"According to the slides, when 'minor' and 'major' are used for position:",["Minor is superior, major is inferior","Minor is inferior, major is superior","Minor is lateral, major is medial","They describe size only"],"Position: minor is superior, major is inferior.");
+M(10,17,"When 'minor' and 'major' describe a muscle's position:",["Minor is superior, major is inferior","Minor is inferior, major is superior","Minor is lateral, major is medial","They describe size only"],"Position: minor is superior, major is inferior.");
 M(10,17,"Names like 'brachialis', 'temporalis' and 'tibialis anterior' are based on:",["Location","Action","Shape","Number of origins"],"These are location names.");
 M(10,14,"Bending the head backward past anatomical position is:",["Hyperextension","Flexion","Rotation","Depression"],"Flexion bends forward, extension returns upright, hyperextension goes past that.");
 M(10,14,"Jutting the jaw (mandible) forward is:",["Protraction","Retraction","Elevation","Opposition"],"Protraction = forward; retraction = backward.");
@@ -369,7 +369,7 @@ M(11,37,"Which axon would conduct an AP fastest?",["A large diameter, myelinated
 M(11,37,"Unmyelinated axons conduct by:",["Continuous conduction (slower)","Saltatory conduction (faster)","Electrical synapses","Temporal summation"],"Unmyelinated = continuous conduction; myelinated = saltatory.");
 M(11,38,"In saltatory conduction, the AP 'jumps' from:",["Node of Ranvier to node of Ranvier","Dendrite to dendrite","Synapse to synapse","Schwann cell nucleus to nucleus"],"Saltatory conduction jumps node to node, like skipping a stone.");
 M(11,38,"Saltatory conduction can reach velocities of up to about:",["150 m/s","10 m/s","1 m/s","1,000 m/s"],"Continuous: 0.5 to 10 m/s. Saltatory: up to 150 m/s (about 335 mph).");
-M(11,38,"Continuous conduction is compared on the slides to:",["Sliding a stone across the surface of water","Skipping a stone","Throwing a ball","Climbing a ladder"],"Continuous = sliding a stone; saltatory = skipping a stone.");
+M(11,38,"Continuous conduction is like:",["Sliding a stone across the surface of water","Skipping a stone","Throwing a ball","Climbing a ladder"],"Continuous = sliding a stone; saltatory = skipping a stone.");
 M(11,41,"The gap between the presynaptic and postsynaptic cells is the:",["Synaptic cleft","Node of Ranvier","Axon hillock","Myelin sheath"],"The synaptic cleft leaves a gap between the two cells.");
 M(11,42,"Which type of synapse is RARE?",["Axoaxonal (axon to axon)","Axodendritic","Axosomatic","All are equally common"],"Axon terminals synapse with dendrites or cell bodies; rarely with other axons.");
 M(11,42,"Most synaptic transmission is:",["Chemical (via neurotransmitter)","Electrical","Mechanical","Thermal"],"Chemical is the norm; electrical is rare.");
@@ -381,10 +381,58 @@ M(11,44,"An EPSP (excitatory postsynaptic potential) opens which channels?",["Na
 M(11,44,"An IPSP (inhibitory postsynaptic potential):",["Opens K+ channels and hyperpolarizes, moving the neuron away from threshold","Opens Na+ channels and depolarizes","Always causes an AP","Releases Ca2+"],"IPSP opens K+ channels; it says 'Don't fire!'");
 M(11,47,"When a neuron receives many EPSPs and IPSPs at once:",["They are summed; contradictory PSPs cancel and the most common type prevails","Only the first one counts","IPSPs are ignored","Every PSP produces its own AP"],"Summation: contradictory PSPs cancel out, the most common type prevails.");
 
+
+/* ---------- added: classmate's likely-exam topics ---------- */
+M(9,30,"On a muscle twitch graph (myogram), the short flat part right after the stimulus, before tension starts rising, is the:",["Latent period","Period of contraction","Period of relaxation","Tetanus"],"Nothing shows yet because E-C coupling is still happening.");
+M(9,30,"On a muscle twitch graph, the part where the curve RISES up to its peak is the:",["Period of contraction","Latent period","Period of relaxation","Refractory period"],"Cross bridges are cycling, so tension climbs.");
+M(9,30,"On a muscle twitch graph, the long part where the curve slowly FALLS back to zero is the:",["Period of relaxation","Period of contraction","Latent period","Fused tetanus"],"Ca2+ is pumped back into the SR and cross bridges break, so tension drops.");
+T(9,30,"The period of relaxation is the longest phase of a single twitch.",true,"On the twitch graph, relaxation runs about 100 ms, far longer than the latent period or the contraction phase.");
+M(9,30,"Why does a muscle relax at the end of a twitch?",["Ca2+ is pumped back into the sarcoplasmic reticulum, so cross bridges break","ATP runs out completely","The fiber pushes itself longer","Na+ floods into the fiber"],"Taking Ca2+ away lets cross bridges break, so tension falls. Ca2+ is the on/off switch for contraction.");
+M(9,31,"On a tension graph, stimuli come so fast that the line goes flat and smooth at the top with no dips. This is:",["Fused tetanus","Unfused tetanus","A single twitch","Muscle tone"],"Fused (complete) tetanus: no relaxation at all between stimuli.");
+M(9,31,"On a tension graph, the line climbs high but stays wavy, with small dips between stimuli. This is:",["Unfused tetanus","Fused tetanus","The latent period","Hypertrophy"],"Unfused tetanus: the muscle partly relaxes between stimuli.");
+M(9,37,"In the ATP cycle diagram, what happens when ATP is MADE?",["ADP and a phosphate are joined, which takes an input of energy","ATP is split into ADP and phosphate, releasing energy","Creatine is turned into glucose","Oxygen is turned into ATP"],"ATP production (ADP + P to ATP) needs energy put in. It's the endergonic side of the cycle.");
+M(9,37,"In the ATP cycle diagram, which side powers muscle contraction?",["ATP breaking down into ADP + phosphate, which releases energy","ADP + phosphate joining into ATP","Creatine phosphate being stored","Glucose being stored"],"Breaking ATP releases its stored energy to do work like contraction. That's the exergonic side.");
+M(9,37,"Compared to ADP, ATP is:",["Unstable, with high potential energy","More stable, with lower potential energy","Exactly the same","Not used by muscle"],"ATP is unstable and high energy. ADP is more stable and lower energy.");
+T(9,37,"Making ATP from ADP and phosphate requires an input of energy.",true,"ATP production is endergonic: energy must be added. Breaking ATP down releases energy.");
+M(9,38,"During the first few seconds of an all-out sprint, the muscle's immediate ATP comes from:",["Creatine phosphate (direct phosphorylation)","Aerobic phosphorylation","Myoglobin","Fat stores"],"Creatine phosphate is immediate and needs no fuel or O2. All fiber types use it.");
+M(9,38,"For a long, steady activity like a 5K run, which way of making ATP matters most?",["Aerobic phosphorylation","Creatine phosphate","Anaerobic glycolysis only","None, muscles store enough ATP"],"Aerobic is relatively slow but needs O2 and keeps going. Oxidative fibers rely on it.");
+M(9,39,"What is the main difference between fast oxidative (IIa) and fast glycolytic (IIb) fibers?",["IIa can also use oxygen (aerobic), so it lasts longer; IIb relies on glycolysis and tires fast","IIb uses oxygen and IIa does not","IIa is faster and thicker than IIb","There is no difference"],"Both are fast twitch and both use glycolysis. Only IIa is oxidative, giving it medium endurance. IIb has low endurance.");
+M(9,39,"Which ways of making ATP can Type IIa (fast oxidative) fibers use?",["Creatine phosphate, anaerobic glycolysis, and aerobic phosphorylation","Only creatine phosphate","Only aerobic phosphorylation","Only anaerobic glycolysis"],"IIa is fast twitch (glycolysis) AND oxidative (aerobic), and every fiber uses creatine phosphate.");
+M(9,39,"Which ways of making ATP does Type IIb (fast glycolytic) mainly rely on?",["Creatine phosphate and anaerobic glycolysis","Aerobic phosphorylation only","Myoglobin and oxygen","Aerobic phosphorylation and creatine phosphate"],"IIb is not oxidative, so it does not rely on aerobic phosphorylation.");
+T(9,39,"Fast oxidative (IIa) fibers are pink, while fast glycolytic (IIb) fibers are very pale (white).",true,"IIa = pink. IIb = white fibers.");
+M(9,39,"Which fiber type is in the MIDDLE for speed, thickness and endurance?",["Type IIa (fast oxidative)","Type I (slow oxidative)","Type IIb (fast glycolytic)","Cardiac muscle"],"Type I = slow and thin. IIb = fastest and thickest. IIa sits in between.");
+M(10,7,"Which fascicle arrangement creates the GREATEST AMOUNT OF MOVEMENT?",["Parallel (fusiform)","Pennate","Multipennate","Bipennate"],"Parallel = greatest movement, least tension.");
+M(10,7,"Which fascicle arrangement creates the GREATEST TENSION?",["Pennate","Parallel","Fusiform","Strap-like"],"Pennate muscles pack more fibers onto a central tendon, so they make more tension but move a shorter distance.");
+T(10,7,"Parallel muscles produce more tension than pennate muscles.",false,"It's the opposite. Pennate = more tension. Parallel = more movement.");
+M(11,4,"In the knee-jerk reflex, what is the stimulus?",["Tapping the patellar tendon, which stretches the muscle spindle in the quadriceps","Seeing the reflex hammer","Bending the hamstrings","Hearing the tap"],"The tap stretches the quadriceps, and its muscle spindle senses that stretch.");
+M(11,4,"In the reflex arc, which neuron carries the signal FROM the muscle spindle TO the spinal cord?",["Afferent (sensory) neuron","Efferent (motor) neuron","Interneuron","Schwann cell"],"Afferent arrives: sensory information travels toward the CNS.");
+M(11,4,"In the reflex arc, which neurons carry the signal FROM the spinal cord back OUT to the leg muscles?",["Efferent (motor) neurons","Afferent neurons","Muscle spindles","Glial cells"],"Efferent exits: motor commands go out to the effector.");
+M(11,4,"In the knee-jerk reflex arc, where does integration happen?",["In the spinal cord","In the muscle spindle","In the patellar tendon","In the quadriceps"],"The spinal cord (CNS) processes the signal and sends the response.");
+M(11,4,"In the reflex arc, the neuron inside the spinal cord that connects other neurons is the:",["Interneuron","Afferent neuron","Efferent neuron","Muscle spindle"],"Interneurons sit in the CNS and do integration.");
+M(11,4,"Which is the correct order of the reflex arc?",["Stimulus, afferent neuron, spinal cord (integration), efferent neuron, muscle responds","Efferent neuron, stimulus, spinal cord, afferent neuron, muscle responds","Spinal cord, stimulus, muscle responds, afferent neuron, efferent neuron","Muscle responds, efferent neuron, spinal cord, afferent neuron, stimulus"],"Sensation, then integration, then response.");
+M(11,4,"In the knee-jerk reflex, what is the response?",["The quadriceps contracts and the lower leg kicks forward","The hamstrings contract and the knee bends","The brain decides to kick","The patellar tendon tears"],"The quadriceps is the effector. It contracts and straightens the knee.");
+M(11,5,"You see a glass of water and reach for it. Seeing the glass is the:",["Sensory input","Integration","Motor output","Effector"],"Your eyes collect information (sensory input), your brain decides (integration), and your arm reaches (motor output).");
+M(11,5,"You see a glass of water and reach for it. Your arm reaching out is the:",["Motor output","Sensory input","Integration","Afferent pathway"],"Motor output is the response sent to an effector, here your arm muscles.");
+M(11,9,"Which two glial cells are found in the PNS?",["Schwann cells and satellite cells","Astrocytes and microglia","Oligodendrocytes and ependymal cells","Microglia and Schwann cells"],"PNS: Schwann and satellite. The other four (astrocytes, microglia, ependymal, oligodendrocytes) are CNS.");
+M(11,9,"How many types of glial cells are in the CNS?",["Four: astrocytes, microglia, ependymal cells, oligodendrocytes","Two: Schwann and satellite cells","Six","One: astrocytes"],"CNS has 4 types. PNS has 2.");
+M(11,32,"Which channels cause the REPOLARIZATION (falling) phase of the action potential?",["Voltage gated K+ channels opening","Voltage gated Na+ channels opening","Ligand gated channels","Ca2+ channels"],"K+ rushes out, bringing the inside back down toward negative.");
+M(11,35,"A stimulus that never reaches threshold produces:",["No action potential","A small action potential","A bigger action potential","Tetanus"],"A subthreshold stimulus does not generate an AP. It's all or nothing.");
+M(11,35,"On a graph of action potentials, a stronger stimulus shows:",["Spikes of the same height, packed closer together","Taller spikes","Wider spikes","Fewer spikes"],"All APs are identical in size. Stronger = more frequent.");
+M(11,35,"How does your nervous system tell a whisper from a shout?",["The shout causes more frequent action potentials","The shout causes bigger action potentials","The shout causes slower action potentials","The shout uses a different neurotransmitter"],"Intensity is coded by frequency, not size.");
+M(11,43,"Why is Ca2+ so important at the synapse?",["Ca2+ entering the axon terminal triggers vesicles to release neurotransmitter, so the signal can cross","Ca2+ forms the myelin sheath","Ca2+ sets the resting potential at -70 mV","Ca2+ breaks down neurotransmitter"],"Ca2+ is the second messenger that makes vesicles fuse and dump NT into the cleft.");
+T(11,43,"If Ca2+ could not enter the axon terminal, neurotransmitter would not be released.",true,"Ca2+ entry is the trigger for NT release.");
+M(11,43,"What opens to let Ca2+ into the axon terminal?",["Voltage gated Ca2+ channels, opened by the arriving action potential","Ligand gated channels on the dendrite","K+ leakage channels","The Na+/K+ pump"],"The AP reaching the terminal opens voltage gated Ca2+ channels.");
+M(11,44,"Which postsynaptic potential moves the neuron AWAY from threshold?",["IPSP","EPSP","Action potential","Depolarization"],"Inhibitory = K+ out = hyperpolarize = don't fire.");
+T(11,44,"An EPSP hyperpolarizes the postsynaptic neuron.",false,"EPSP depolarizes (Na+ in, fire). IPSP hyperpolarizes (K+ out, don't fire).");
+M(11,44,"An IPSP works by opening which channels?",["K+ channels","Na+ channels","Ca2+ channels","No channels"],"I for IPSP, K+ out, don't fire. E for EPSP, Na+ in, fire.");
+
 /* ---------- topics (for the summary) ---------- */
 const TOPICS={9:[[29,29,"Types of contraction"],[30,30,"Muscle twitch phases"],[31,31,"Tension, AP frequency, tetanus"],[32,33,"Motor unit recruitment, Henneman"],[34,34,"Muscle tone"],[35,37,"Exercise factors and ATP"],[38,38,"How ATP is produced"],[39,39,"Fiber types"],[40,40,"Aerobic training effects"],[41,41,"Resistance training effects"]],
 10:[[4,5,"Prime movers, antagonists, synergists"],[6,6,"Origin and insertion"],[7,10,"Fascicle arrangements"],[11,12,"Levers, power vs speed"],[13,13,"Muscle action"],[14,16,"Body movements"],[17,17,"Naming muscles"]],
 11:[[3,5,"Functions of the nervous system"],[6,7,"CNS, PNS and divisions"],[8,14,"Neuroglia"],[15,17,"Neuron structure and types"],[19,23,"Membrane and resting potential"],[25,29,"Graded potentials and receptors"],[30,36,"Action potentials"],[37,38,"Conduction speed, myelin"],[41,47,"Synapses, EPSPs and IPSPs"]]};
+const FOCUS={9:[[30,31],[35,39]],10:[[7,10]],11:[[3,5],[8,14],[19,23],[25,25],[30,36],[41,47]]};
+const isFocus=q=>FOCUS[q.c].some(([a,b])=>q.s>=a&&q.s<=b);
+const TITLE=c=>c==="f"?"Most likely on the exam":c?CH[c]:"Full exam practice";
 const topicOf=q=>{for(const[a,b,t]of TOPICS[q.c])if(q.s>=a&&q.s<=b)return t;return "Other"};
 Q.forEach((q,k)=>q.k=k);
 const lectureSort=(a,b)=>a.c-b.c||a.s-b.s||a.k-b.k;
@@ -406,12 +454,12 @@ const ML={all:"",r:" · red only",ry:" · red + yellow",n:" · unseen",retry:" �
 
 function home(){
   const groups=[9,10,11].map(c=>({c,qs:Q.filter(q=>q.c===c)}));
-  $("cards").innerHTML=[...groups,{c:0,qs:Q}].map(({c,qs})=>{
+  $("cards").innerHTML=[{c:"f",qs:Q.filter(isFocus)},...groups,{c:0,qs:Q}].map(({c,qs})=>{
     const t=tally(qs),miss=t.r+t.y;
-    return `<article class="card"><div><h2>${c?CH[c]:"Full exam practice"}</h2><div class="sub">${c?CHSUB[c]:"All three chapters, 9 then 10 then 11, the way the exam runs"}</div></div>
+    return `<article class="card"><div><h2>${TITLE(c)}</h2><div class="sub">${c==="f"?"A classmate's tips: glia, reflex arc, membrane and resting potential, Na+/K+, threshold, synapse and Ca2+, EPSP vs IPSP, signal frequency, twitch and ATP graphs, IIa vs IIb, movement vs tension. Mostly Chapter 11.":c?CHSUB[c]:"All three chapters, 9 then 10 then 11, the way the exam runs"}</div></div>
     <div class="bar" aria-hidden="true">${barHTML(t,qs.length)}</div>
     <div class="counts"><span><b>${qs.length}</b> questions</span><span><b>${t.g}</b> green</span><span><b>${t.y}</b> yellow</span><span><b>${t.r}</b> red</span><span><b>${t.n}</b> not seen</span></div>
-    ${c?`<div class="bubbles" aria-hidden="true">${qs.slice().sort(lectureSort).map(q=>`<i class="dot d${st(q)}"></i>`).join("")}</div>`:""}
+    ${c&&c!=="f"?`<div class="bubbles" aria-hidden="true">${qs.slice().sort(lectureSort).map(q=>`<i class="dot d${st(q)}"></i>`).join("")}</div>`:""}
     <div class="btns"><button class="btn pri" data-go="${c}" data-m="all">Start all ${qs.length}</button>
     <button class="btn" data-go="${c}" data-m="r" ${t.r?"":"disabled"}>Red only (${t.r})</button>
     <button class="btn" data-go="${c}" data-m="ry" ${miss?"":"disabled"}>Red + yellow (${miss})</button>
@@ -424,13 +472,13 @@ function home(){
 }
 
 function start(c,m,list){
-  c=+c;let qs=list||(c?Q.filter(q=>q.c===c):Q);
+  let qs=list||(c==="f"?Q.filter(isFocus):(+c?Q.filter(q=>q.c===+c):Q));c=c==="f"?"f":+c;
   if(m==="r")qs=qs.filter(q=>st(q)==="r");
   if(m==="ry")qs=qs.filter(q=>"ry".includes(st(q)));
   if(m==="n")qs=qs.filter(q=>st(q)==="n");
   if(!qs.length)return home();
   qs=P.order==="shuffle"?shuf(qs):qs.slice().sort(lectureSort);
-  P.run={c,m,ids:qs.map(q=>q.id),i:0,res:{},cur:null,title:(c?CH[c]:"Full exam practice")+ML[m]+(P.order==="shuffle"?" · shuffled":"")};
+  P.run={c,m,ids:qs.map(q=>q.id),i:0,res:{},cur:null,title:TITLE(c)+ML[m]+(P.order==="shuffle"?" · shuffled":"")};
   save();ask();show("quiz");
 }
 
@@ -445,7 +493,7 @@ function ask(){
   $("qTitle").textContent=r.title;
   $("qCount").textContent=`${r.i+1} of ${r.ids.length}`;
   $("qProg").style.width=`${r.i/r.ids.length*100}%`;
-  $("qTag").textContent=`${CH[q.c].split(":")[0]}, slide ${q.s} · ${topicOf(q)}${q.tf?" · True or False (1 try)":""}`;
+  $("qTag").textContent=`${CH[q.c].split(":")[0]}, slide ${q.s} · ${topicOf(q)}${isFocus(q)?" · likely on exam":""}${q.tf?" · True or False (1 try)":""}`;
   $("qText").textContent=q.q;
   $("opts").innerHTML=opts.map((o,i)=>`<button class="opt${wrong.includes(o.t)?" wrong":""}" data-i="${i}" ${wrong.includes(o.t)?"disabled":""}><span class="let">${"ABCD"[i]}</span><span>${esc(o.t)}</span></button>`).join("");
   $("msg").className="msg";$("msg").innerHTML="";$("next").hidden=true;

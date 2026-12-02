@@ -49,7 +49,7 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
   .top h1{font-size:24pt;color:var(--field)}
   main{padding:0;max-width:none}
   .ch{break-before:page;margin-top:0}
-  #ch9{break-before:auto;margin-top:18pt}
+  #ch9{break-before:page;margin-top:0}
   .blk{break-inside:avoid}
   table.mix{break-inside:auto}
   table.mix tr{break-inside:avoid}
@@ -67,7 +67,7 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <body>
 <header class="top">
   <h1>Exam 3 Study Guide</h1>
-  <p>BIOL 2201 A&amp;P I, Professor Tyler. Everything here comes from the lecture slides the exam covers, in the order they were taught.</p>
+  <p>BIOL 2201 A&amp;P I, Professor Tyler. Everything here comes from the lecture slides the exam covers, in the order they were taught. A classmate says most of the exam is Chapter 11.</p>
   <div class="bar"><a href="study-guide.pdf" download>Download PDF</a><a class="ghost" href="./">Back to the quizzes</a></div>
 </header>
 <nav class="toc" aria-label="Sections"><a href="#scope">What's on it</a><a href="#ch9">Chapter 9</a><a href="#ch10">Chapter 10</a><a href="#ch11">Chapter 11</a><a href="#mixups">Easy mix-ups</a></nav>
@@ -81,6 +81,19 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <li><b>Chapter 11:</b> all of the slides.</li>
 <li><b>Format:</b> 50 questions, all multiple choice and true/false, on a Scantron. Questions follow the order the material was taught, so the start of the exam is Chapter 9 and the end is synapses.</li>
 <li>If it wasn't covered in lecture, it's not on the exam.</li>
+</ul></div>
+<div class="key"><b>Most likely on the exam (a classmate's tips, mostly Chapter 11)</b>
+<ul style="margin:.4em 0 0">
+<li><a href="#ch11">Neuroglial cells</a>, which ones are CNS vs PNS and what each does</li>
+<li><a href="#reflex">The reflex arc</a>: sensation, integration, response</li>
+<li><a href="#membrane">Membrane potential</a>, the Na<sup>+</sup>/K<sup>+</sup> pump, resting potential (-70 mV) and threshold (-50 mV)</li>
+<li><a href="#synapse">The synapse</a> and why <a href="#calcium">Ca<sup>2+</sup> is important</a></li>
+<li><a href="#synapse">EPSP vs IPSP</a></li>
+<li><a href="#ap">Signal intensity = frequency</a> (stronger stimulus = more frequent APs)</li>
+<li><a href="#twitch">The muscle twitch graph</a> and its 3 phases</li>
+<li><a href="#atp">The ATP cycle diagram</a> and what's going on in it</li>
+<li><a href="#fibers">Fast oxidative (IIa) vs fast glycolytic (IIb)</a> and how they differ</li>
+<li><a href="#fascicles">Which muscle arrangement gives the most movement vs the most tension</a></li>
 </ul></div>
 </section>
 
@@ -98,11 +111,17 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <div class="tip"><b>Memory trick</b>Iso = same (length). Concentric = coming in (shorter). Eccentric = exiting out (longer).</div>
 
 </div>
-<div class="blk"><h3>The muscle twitch: 3 phases <small>slide 30</small></h3>
+<div class="blk"><h3 id="twitch">The muscle twitch: 3 phases <small>slide 30</small></h3>
 <table><tr><th>Phase</th><th>What's happening</th></tr>
 <tr><td><b>1. Latent period</b></td><td>E-C (excitation-contraction) coupling. No visible tension yet.</td></tr>
 <tr><td><b>2. Period of contraction</b></td><td>Cross bridge cycling. Tension rises.</td></tr>
 <tr><td><b>3. Period of relaxation</b></td><td>Ca<sup>2+</sup> pumped back into the sarcoplasmic reticulum, cross bridges break.</td></tr></table>
+<div class="key"><b>Reading the twitch graph (myogram)</b>
+<ul style="margin:.3em 0 0"><li>The x-axis is time (ms) and the y-axis is tension. The arrow at 0 is the single stimulus.</li>
+<li><b>Short flat bit right after the stimulus</b> = latent period (a few ms, nothing visible yet).</li>
+<li><b>Curve rising to its peak</b> (peak around 40 ms) = period of contraction.</li>
+<li><b>Long slow fall back to zero</b> = period of relaxation, the <b>longest</b> phase (about 100 ms).</li>
+<li><b>Ca<sup>2+</sup> is the on/off switch:</b> Ca<sup>2+</sup> present = cross bridges cycle (contraction). Ca<sup>2+</sup> pumped back into the SR = cross bridges break (relaxation).</li></ul></div>
 
 </div>
 <div class="blk"><h3>What controls how much tension a muscle makes <small>slides 31 to 33</small></h3>
@@ -110,7 +129,7 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <ul>
 <li>A <b>single stimulus does not</b> reach maximum tension.</li>
 <li>Stimuli that arrive <b>before the muscle fully relaxes</b> stack up and <b>increase tension</b>.</li>
-<li>Very frequent stimuli reach maximum tension = <b>tetanus</b>. Tetanus can be <b>unfused</b> (still some wobble) or <b>fused</b> (smooth, steady max).</li>
+<li>Very frequent stimuli reach maximum tension = <b>tetanus</b>. On the graph, <b>unfused</b> tetanus is high but wavy (small dips between stimuli). <b>Fused</b> tetanus is a smooth flat line at the top (no relaxation at all).</li>
 </ul>
 <p><b>Factor 2: motor unit recruitment</b></p>
 <ul>
@@ -131,7 +150,12 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 </div>
 <div class="blk"><h3>How muscles respond to exercise <small>slides 35 to 37</small></h3>
 <p>The response depends on two things: <b>1)</b> the muscle fiber type (how it makes ATP) and <b>2)</b> the type of exercise.</p>
-<p>ATP is made by <b>phosphorylation of ADP</b> (adding a phosphate to ADP).</p>
+<p id="atp">ATP is made by <b>phosphorylation of ADP</b> (adding a phosphate to ADP).</p>
+<div class="key"><b>Reading the ATP cycle diagram</b>
+<table style="margin-top:6px"><tr><th>Side of the cycle</th><th>What's going on</th></tr>
+<tr><td><b>ATP production</b> (ADP + P to ATP)</td><td>Joining a phosphate onto ADP. <b>Needs energy put in</b> (endergonic) from other sources like food.</td></tr>
+<tr><td><b>Muscle contraction</b> (ATP to ADP + P)</td><td>Breaking ATP apart <b>releases stored energy</b> (exergonic), which does work like contraction.</td></tr></table>
+<p style="margin:.4em 0 0">ATP is <b>unstable and high energy</b> (3 phosphates). ADP is <b>more stable and lower energy</b> (2 phosphates).</p></div>
 
 </div>
 <div class="blk"><h3>Three ways to make ATP <small>slide 38</small></h3>
@@ -142,7 +166,7 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <tr><td><b>Aerobic</b> phosphorylation</td><td>Relatively slow</td><td><b>Requires</b> O<sub>2</sub></td><td>All <b>oxidative</b> fibers (I, IIa)</td></tr></table>
 
 </div>
-<div class="blk"><h3>Muscle fiber types <small>slide 39</small></h3>
+<div class="blk"><h3 id="fibers">Muscle fiber types <small>slide 39</small></h3>
 <table><tr><th></th><th>Type I</th><th>Type IIa</th><th>Type IIb (IIx)</th></tr>
 <tr><td><b>Name</b></td><td>Slow oxidative</td><td>Fast oxidative</td><td>Fast glycolytic</td></tr>
 <tr><td><b>Speed</b></td><td>Slow</td><td>Medium/fast</td><td>Fastest</td></tr>
@@ -150,6 +174,14 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <tr><td><b>Endurance</b></td><td>High</td><td>Medium</td><td>Low</td></tr>
 <tr><td><b>Color</b></td><td></td><td>Pink</td><td>Very pale ("white fibers")</td></tr></table>
 <div class="tip"><b>Memory trick</b>Type I = marathon runner (slow, thin, lasts forever). Type IIb = sprinter (fast, thick, tires out fast). IIa is in the middle.</div>
+<div class="key"><b>Fast oxidative (IIa) vs fast glycolytic (IIb)</b>
+<table style="margin-top:6px"><tr><th></th><th>IIa: fast oxidative</th><th>IIb: fast glycolytic</th></tr>
+<tr><td>Twitch speed</td><td>Fast (medium/fast)</td><td>Fastest</td></tr>
+<tr><td>ATP methods</td><td>Creatine phosphate + glycolysis + <b>aerobic (uses O<sub>2</sub>)</b></td><td>Creatine phosphate + glycolysis, <b>no aerobic</b></td></tr>
+<tr><td>Thickness</td><td>Medium</td><td>Thickest</td></tr>
+<tr><td>Endurance</td><td>Medium</td><td><b>Low</b> (tires fast)</td></tr>
+<tr><td>Color</td><td>Pink</td><td>Very pale (white)</td></tr></table>
+<p style="margin:.4em 0 0">The key difference: <b>IIa can also use oxygen</b>, so it lasts longer. IIb can't, so it's powerful but tires quickly.</p></div>
 
 </div>
 <div class="blk"><h3>Effects of training <small>slides 40 and 41</small></h3>
@@ -191,12 +223,13 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 </ul>
 
 </div>
-<div class="blk"><h3>Fascicle arrangements <small>slides 7 to 10</small></h3>
+<div class="blk"><h3 id="fascicles">Fascicle arrangements <small>slides 7 to 10</small></h3>
 <p>Tension depends on the <b>number of fibers</b>, which depends on the muscle's <b>size</b> and its <b>fascicle arrangement</b>.</p>
 <table><tr><th>Arrangement</th><th>Description</th><th>Tension vs movement</th></tr>
 <tr><td><b>Parallel</b> (called <b>fusiform</b>)</td><td>Spindle shaped (biceps brachii) or strap-like (sartorius)</td><td><b>Least tension, greatest movement</b></td></tr>
 <tr><td><b>Pennate</b></td><td>Short fascicles attached to a <b>central tendon</b>. Unipennate = one side, bipennate = both sides, multipennate = many directions (deltoid)</td><td><b>Greater tension</b>, shorter movement</td></tr>
 <tr><td><b>Circular</b></td><td><b>No bone attachment</b>. Act as <b>sphincters</b> to close body openings (mouth, anus)</td><td>Closes openings</td></tr></table>
+<div class="tip"><b>Likely exam question</b>Greatest amount of <b>movement</b> = <b>parallel</b> (fusiform). Greatest <b>tension</b> = <b>pennate</b>.</div>
 
 </div>
 <div class="blk"><h3>Levers <small>slides 11 and 12</small></h3>
@@ -234,7 +267,7 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <tr><td>Location</td><td>brachialis, temporalis, tibialis anterior</td></tr>
 <tr><td>Shape</td><td>deltoid (= triangular), rhomboid</td></tr>
 <tr><td>Size</td><td>longus, brevis, maximus</td></tr>
-<tr><td>Position</td><td>minor, major (per the slides: <b>minor is superior, major is inferior</b>)</td></tr>
+<tr><td>Position</td><td>minor, major (<b>minor is superior, major is inferior</b>)</td></tr>
 <tr><td>Fiber orientation</td><td>rectus (= straight), transversus, oblique</td></tr>
 <tr><td>Number of origins</td><td>biceps (= 2 heads), triceps</td></tr>
 <tr><td>Attachment points</td><td>sternocleidomastoid, supraspinatus</td></tr>
@@ -250,7 +283,14 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <div class="blk"><h3>What the nervous system does <small>slides 3 to 5</small></h3>
 <p>It monitors the inside and outside of the body and uses that information to control all the other systems, in 3 steps:</p>
 <ol><li><b>Sensory input</b>: sensors collect information</li><li><b>Integration</b>: the input is processed and a response is decided</li><li><b>Motor output</b>: the response is sent to an effector (muscle or gland)</li></ol>
-<p>The <b>reflex arc</b> is a simple example: sensation, integration, response.</p>
+<p>Example: you <b>see</b> a glass of water (sensory input), your brain <b>decides</b> to grab it (integration), and your arm <b>reaches</b> for it (motor output).</p>
+<p id="reflex"><b>The reflex arc (knee-jerk)</b> is the same 3 steps, handled by the spinal cord:</p>
+<table><tr><th>Step</th><th>Knee-jerk reflex</th></tr>
+<tr><td>1. Stimulus</td><td>Tapping the <b>patellar tendon</b> stretches the quadriceps. Its <b>muscle spindle</b> senses the stretch.</td></tr>
+<tr><td>2. Afferent (sensory) neuron</td><td>Carries the signal <b>toward</b> the spinal cord (Afferent Arrives).</td></tr>
+<tr><td>3. Integration</td><td>In the <b>spinal cord</b> (CNS). <b>Interneurons</b> connect neurons here. A signal also goes up to the brain.</td></tr>
+<tr><td>4. Efferent (motor) neurons</td><td>Carry the signal <b>away</b> from the spinal cord out to the leg (Efferent Exits).</td></tr>
+<tr><td>5. Response (effector)</td><td>The <b>quadriceps contracts</b> and the lower leg kicks forward.</td></tr></table>
 
 </div>
 <div class="blk"><h3>How it's organized <small>slides 6 and 7</small></h3>
@@ -287,7 +327,7 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <p><b>Functional types:</b> <b>sensory</b> neurons detect information and carry it to the CNS (afferent). <b>Interneurons</b> form the networks where <b>integration</b> happens. <b>Motor</b> neurons carry impulses to effectors (efferent).</p>
 
 </div>
-<div class="blk"><h3>Membrane potential and resting potential <small>slides 19 to 23</small></h3>
+<div class="blk"><h3 id="membrane">Membrane potential and resting potential <small>slides 19 to 23</small></h3>
 <ul>
 <li><b>Membrane potential</b> = potential energy from a concentration gradient across a membrane. Because the gradient is made of ions, it's an <b>electrochemical gradient</b>.</li>
 <li>It's built mostly by moving <b>Na<sup>+</sup> and K<sup>+</sup></b> with ATP-powered <b>Na<sup>+</sup>/K<sup>+</sup> pumps</b>.</li>
@@ -318,8 +358,8 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <tr><td>Nociceptors</td><td>Trauma, damage</td></tr></table>
 
 </div>
-<div class="blk"><h3>The action potential (AP) <small>slides 30 to 36</small></h3>
-<p>If a graded potential reaches <b>threshold (-50 mV)</b>, an AP fires. An AP is <b>all or nothing</b> and travels the <b>whole length of the axon</b>.</p>
+<div class="blk"><h3 id="ap">The action potential (AP) <small>slides 30 to 36</small></h3>
+<p>If a graded potential reaches <b>threshold (-50 mV)</b>, an AP fires. A stimulus that stays <b>below threshold</b> makes <b>no AP at all</b>. An AP is <b>all or nothing</b> and travels the <b>whole length of the axon</b>.</p>
 <table><tr><th>Step</th><th>What happens</th></tr>
 <tr><td>1. Resting</td><td>-70 mV</td></tr>
 <tr><td>2. Depolarization</td><td>Threshold reached. <b>Voltage gated Na<sup>+</sup> channels open</b>, Na<sup>+</sup> rushes in</td></tr>
@@ -344,7 +384,7 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <p>Faster when the axon has a <b>larger diameter</b> and when it has <b>myelin</b> (an insulator).</p>
 
 </div>
-<div class="blk"><h3>Synapses <small>slides 41 to 47</small></h3>
+<div class="blk"><h3 id="synapse">Synapses <small>slides 41 to 47</small></h3>
 <ul>
 <li>A <b>synapse</b> is where an axon terminal meets another cell. The gap is the <b>synaptic cleft</b> (between the presynaptic and postsynaptic cells).</li>
 <li>Axons can synapse with <b>dendrites</b> (axodendritic), <b>cell bodies</b> (axosomatic), or <b>rarely other axons</b> (axoaxonal).</li>
@@ -355,6 +395,7 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <li>Ca<sup>2+</sup> acts as a <b>second messenger</b>: vesicles of neurotransmitter (NT) fuse and dump NT into the cleft.</li>
 <li>NT binds <b>ligand gated channels</b> on the postsynaptic cell, causing a <b>graded potential</b>.</li>
 <li>NT is <b>degraded or reabsorbed</b>, so the postsynaptic cell can reset.</li></ol></div>
+<div class="tip" id="calcium"><b>Why Ca<sup>2+</sup> is important</b>At the synapse, Ca<sup>2+</sup> rushing into the axon terminal is the <b>trigger</b> that makes vesicles release neurotransmitter. No Ca<sup>2+</sup> = no NT released = the signal can't cross to the next cell. (In muscle, Ca<sup>2+</sup> is also the switch: present = contraction, pumped away = relaxation.)</div>
 <table><tr><th>EPSP (excitatory)</th><th>IPSP (inhibitory)</th></tr>
 <tr><td>Opens <b>Na<sup>+</sup></b> channels</td><td>Opens <b>K<sup>+</sup></b> channels</td></tr>
 <tr><td>Depolarizes, <b>closer</b> to threshold</td><td>Hyperpolarizes, <b>farther</b> from threshold</td></tr>
@@ -375,7 +416,7 @@ footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var
 <tr><td>Origin vs insertion</td><td>Origin stays fixed. Insertion moves toward the origin.</td></tr>
 <tr><td>Parallel vs pennate</td><td>Parallel = more movement. Pennate = more tension.</td></tr>
 <tr><td>Close vs far from joint</td><td>Close = speed. Far = power.</td></tr>
-<tr><td>Minor vs major</td><td>Per the slides: minor is superior, major is inferior.</td></tr>
+<tr><td>Minor vs major</td><td>Minor is superior, major is inferior.</td></tr>
 <tr><td>Afferent vs efferent</td><td>Afferent = toward CNS (sensory). Efferent = away (motor).</td></tr>
 <tr><td>Oligodendrocyte vs Schwann</td><td>Both make myelin. Oligodendrocyte = CNS. Schwann = PNS.</td></tr>
 <tr><td>Satellite cells</td><td>PNS cells that act like astrocytes.</td></tr>
