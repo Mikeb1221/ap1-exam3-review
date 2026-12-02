@@ -718,7 +718,7 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ---------- cloud sync: first name + 4-digit PIN (Firestore REST) ---------- */
-const FB=null; // filled in once the Firebase project exists: {apiKey:"...",projectId:"..."}
+const FB={apiKey:"AIzaSyAn8v5G4uSk6rpUt98FmdNCH2v1sAYUfcQ",projectId:"ap1-exam3-review"}; // public web config (safe to publish); access is limited by Firestore rules
 const AKEY=KEY+"-acct";
 let ACCT=null;try{ACCT=JSON.parse(localStorage.getItem(AKEY)||"null")}catch(e){}
 let pushT=0,pushing=false,pushAgain=false;
