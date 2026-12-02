@@ -471,8 +471,23 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const show=v=>{for(const s of["home","quiz","done","list","summary"])$(s).hidden=s!==v;document.body.classList.toggle("testing",v==="quiz"||v==="done");window.scrollTo&&window.scrollTo(0,0)};
 const tally=qs=>{const t={g:0,y:0,r:0,n:0};qs.forEach(q=>t[st(q)]++);return t};
 const barHTML=(t,tot)=>["g","y","r"].map(k=>`<i style="width:${t[k]/tot*100}%;background:var(--${k})"></i>`).join("");
-const ML={all:"",r:" · red only",ry:" · red + yellow",n:" · unseen",retry:" · redo red + yellow",t:" · troubled ones"};
+const ML={all:"",r:" · red only",ry:" · red + yellow",n:"",retry:" · redo red + yellow",t:" · needs review",rv:" · needs review"};
 
+const needsRev=q=>!!P.tr[q.id]||st(q)==="y"||st(q)==="r";
+const runOf=(c,kind)=>P.run&&P.run.card===String(c)+":"+kind?P.run:null;
+function cardBtns(c,qs,t){
+  const main=runOf(c,"main"),rv=runOf(c,"rv"),seen=qs.length-t.n,nr=qs.filter(needsRev).length;
+  let b="";
+  if(!seen&&!main) b+=`<button class="btn pri" data-go="${c}" data-m="all">Start (${qs.length} questions)</button>`;
+  else{
+    if(main) b+=`<button class="btn pri" data-go="${c}" data-m="cont">Continue where you left off <span style="font-weight:400">(round ${roundNo(main)} of ${nRounds(main)})</span></button>`;
+    else if(t.n) b+=`<button class="btn pri" data-go="${c}" data-m="n">Continue where you left off <span style="font-weight:400">(${t.n} left)</span></button>`;
+    b+=`<button class="btn" data-go="${c}" data-m="all">Start from the beginning</button>`;
+  }
+  b+=rv?`<button class="btn" data-go="${c}" data-m="cont-rv">Continue needs review</button>`
+       :`<button class="btn" data-go="${c}" data-m="rv" ${nr?"":"disabled"}>Needs review (${nr})</button>`;
+  return `<div class="btns">${b}</div>`;
+}
 function home(){
   const groups=[9,10,11].map(c=>({c,qs:Q.filter(q=>q.c===c)}));
   $("cards").innerHTML=[{c:"f",qs:Q.filter(isFocus)},...groups,{c:0,qs:Q}].map(({c,qs})=>{
@@ -481,14 +496,8 @@ function home(){
     <div class="bar" aria-hidden="true">${barHTML(t,qs.length)}</div>
     <div class="counts"><span><b>${qs.length}</b> questions</span><span><b>${t.g}</b> green</span><span><b>${t.y}</b> yellow</span><span><b>${t.r}</b> red</span><span><b>${t.n}</b> not seen</span></div>
     ${c&&c!=="f"?`<div class="bubbles" aria-hidden="true">${qs.slice().sort(lectureSort).map(q=>`<i class="dot d${st(q)}"></i>`).join("")}</div>`:""}
-    <div class="btns"><button class="btn pri" data-go="${c}" data-m="all">Start all ${qs.length}</button>
-    <button class="btn" data-go="${c}" data-m="r" ${t.r?"":"disabled"}>Red only (${t.r})</button>
-    <button class="btn" data-go="${c}" data-m="ry" ${miss?"":"disabled"}>Red + yellow (${miss})</button>
-    <button class="btn" data-go="${c}" data-m="t" ${qs.some(isTr)?"":"disabled"}>Troubled ones (${qs.filter(isTr).length})</button>
-    <button class="btn" data-go="${c}" data-m="n" ${t.n&&t.n<qs.length?"":"hidden"}>Unseen (${t.n})</button></div></article>`}).join("");
-  const r=P.run;
-  $("resume").innerHTML=r&&r.ids&&r.rstart!==undefined?`<div class="resume"><div><b>Pick up where you left off</b><div class="sub" style="color:var(--mute)">${esc(r.title)}: round ${roundNo(r)} of ${nRounds(r)}${r.phase==="review"?", reviewing missed ones":""}</div></div><div class="btns"><button class="btn pri" id="rGo">Resume</button><button class="btn" id="rDrop">Discard</button></div></div>`:"";
-  if($("rGo")){$("rGo").onclick=()=>route();$("rDrop").onclick=()=>{P.run=null;save();home()}}
+    ${cardBtns(c,qs,t)}</article>`}).join("");
+  $("resume").innerHTML="";
   [...$("order").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===P.order));
   if(typeof drawAcct==="function"&&$("goAcct"))try{drawAcct()}catch(e){}
   show("home");
@@ -502,11 +511,13 @@ function start(c,m,list){
   let qs=list||(c==="f"?Q.filter(isFocus):(+c?Q.filter(q=>q.c===+c):Q));c=c==="f"?"f":+c;
   if(m==="r")qs=qs.filter(q=>st(q)==="r");
   if(m==="ry")qs=qs.filter(q=>"ry".includes(st(q)));
+  if(m==="cont"||m==="cont-rv")return route();
   if(m==="n")qs=qs.filter(q=>st(q)==="n");
+  if(m==="rv")qs=qs.filter(needsRev);
   if(m==="t")qs=qs.filter(isTr);
   if(!qs.length)return home();
   qs=P.order==="shuffle"?shuf(qs):qs.slice().sort(lectureSort);
-  P.run={c,m,ids:qs.map(q=>q.id),i:0,rstart:0,phase:"learn",rq:[],mastered:0,res:{},cur:null,title:(list?"Practice":TITLE(c))+ML[m]+(P.order==="shuffle"?" · shuffled":"")};
+  P.run={c,m,ids:qs.map(q=>q.id),i:0,rstart:0,phase:"learn",rq:[],mastered:0,res:{},cur:null,card:list?null:String(c)+":"+(m==="rv"?"rv":"main"),title:(list?"Practice":TITLE(c))+ML[m]+(P.order==="shuffle"?" · shuffled":"")};
   save();show("quiz");route();
 }
 function curId(){const r=P.run;return r.phase==="review"?r.rq[0]:r.ids[r.i]}
@@ -626,8 +637,8 @@ function end(){
   const trIds=r.ids.filter(id=>P.tr[id]);
   $("dBtns").dataset.c=r.c;$("dBtns").dataset.m=r.m;$("dBtns").dataset.all=r.ids.join(",");$("dBtns").dataset.tr=trIds.join(",");
   P.run=null;save();
-  screen(`Congratulations, you finished! ${t.g} of ${total} right on the first try.`,sum+`<div style="background:var(--soft);grid-column:1/-1">Every question is learned now. <b style="display:inline;font-size:inherit">${trIds.length}</b> of them gave you trouble at some point, so they're saved in your "Troubled ones" list even if they're green now.</div>`,
-    [...(trIds.length?[["troubled",`Practice just my troubled ones (${trIds.length})`,1]]:[]),["retakeall",`Retake all ${r.ids.length}`,!trIds.length],["home","Back to chapters"]],list);
+  screen(`Congratulations, you finished! ${t.g} of ${total} right on the first try.`,sum+`<div style="background:var(--soft);grid-column:1/-1">Every question is learned now. <b style="display:inline;font-size:inherit">${trIds.length}</b> of them gave you trouble at some point, so they stay in "Needs review" even though they're green now.</div>`,
+    [...(trIds.length?[["troubled",`Practice what needs review (${trIds.length})`,1]]:[]),["retakeall",`Retake all ${r.ids.length}`,!trIds.length],["home","Back to chapters"]],list);
 }
 
 function summary(){
@@ -653,9 +664,9 @@ function summary(){
 let filt="t";
 function list(){
   const t=tally(Q);
-  const F=[["t","Troubled ones (ever yellow or red)",Q.filter(isTr).length],["r","Need to really study",t.r],["y","Should come back to",t.y],["g","Got it",t.g],["n","Not seen",t.n]];
+  const F=[["t","Needs review (ever yellow or red)",Q.filter(needsRev).length],["r","Need to really study",t.r],["y","Should come back to",t.y],["g","Got it",t.g],["n","Not seen",t.n]];
   $("chips").innerHTML=F.map(([k,l,c])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filt}"><i class="dot d${k}"></i>${l} (${c})</button>`).join("");
-  const qs=Q.filter(q=>filt==="t"?isTr(q):st(q)===filt).sort(lectureSort);
+  const qs=Q.filter(q=>filt==="t"?needsRev(q):st(q)===filt).sort(lectureSort);
   $("lList").innerHTML=qs.length?[9,10,11].map(c=>{const g=qs.filter(q=>q.c===c);return g.length?`<h3 style="font-size:20px;margin:14px 0 4px">${CH[c]}</h3>`+g.map(q=>rowHTML(q,filt==="t"?st(q):filt)).join(""):""}).join(""):`<div class="empty">Nothing here yet.</div>`;
   show("list");
 }
