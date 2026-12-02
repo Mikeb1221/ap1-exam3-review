@@ -162,8 +162,8 @@ textarea{width:100%;min-height:110px;font:15px/1.4 ui-monospace,monospace;border
           <div class="opts" id="opts"></div>
           <div class="msg" id="msg"></div>
           <div class="qfoot">
-            <button class="btn" id="quit">Save and exit</button>
-            <span class="hint" id="kbd">Keys: A to D, Enter for next. Your spot is saved.</span>
+            <span class="btns"><button class="btn" id="quit">Save and exit</button><button class="btn" id="snd" aria-pressed="true">Sound: on</button></span>
+            <span class="hint" id="kbd">Rounds of 8. Missed ones come back until you get them. Keys: A to D, Enter.</span>
             <button class="btn pri" id="next" hidden>Next question</button>
           </div>
         </div>
@@ -174,7 +174,7 @@ textarea{width:100%;min-height:110px;font:15px/1.4 ui-monospace,monospace;border
       <div class="quiz">
         <h2 id="dTitle">Round complete</h2>
         <div class="sum" id="dSum"></div>
-        <div class="btns" style="margin-bottom:20px"><button class="btn pri" id="dRetry">Redo my red and yellow</button><button class="btn" id="dHome">Back to chapters</button></div>
+        <div class="btns" style="margin-bottom:20px" id="dBtns"></div>
         <div class="list" id="dList"></div>
       </div>
     </section>
@@ -442,6 +442,7 @@ const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
 const KEY="aandp-exam3-v2";
 let P={s:{},order:"lecture",run:null};
 try{const raw=localStorage.getItem(KEY);if(raw)P=Object.assign(P,JSON.parse(raw));else{const old=JSON.parse(localStorage.getItem("aandp-exam3-v1")||"null");if(old)P.s=old}}catch(e){}
+if(P.run&&P.run.rstart===undefined)P.run=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const st=q=>P.s[q.id]||"n";
 const $=id=>document.getElementById(id);
@@ -465,12 +466,16 @@ function home(){
     <button class="btn" data-go="${c}" data-m="ry" ${miss?"":"disabled"}>Red + yellow (${miss})</button>
     <button class="btn" data-go="${c}" data-m="n" ${t.n&&t.n<qs.length?"":"hidden"}>Unseen (${t.n})</button></div></article>`}).join("");
   const r=P.run;
-  $("resume").innerHTML=r&&r.i<r.ids.length?`<div class="resume"><div><b>Pick up where you left off</b><div class="sub" style="color:var(--mute)">${esc(r.title)}: question ${r.i+1} of ${r.ids.length}</div></div><div class="btns"><button class="btn pri" id="rGo">Resume</button><button class="btn" id="rDrop">Discard</button></div></div>`:"";
-  if($("rGo")){$("rGo").onclick=()=>{ask();show("quiz")};$("rDrop").onclick=()=>{P.run=null;save();home()}}
+  $("resume").innerHTML=r&&r.ids&&r.rstart!==undefined?`<div class="resume"><div><b>Pick up where you left off</b><div class="sub" style="color:var(--mute)">${esc(r.title)}: round ${roundNo(r)} of ${nRounds(r)}${r.phase==="review"?", reviewing missed ones":""}</div></div><div class="btns"><button class="btn pri" id="rGo">Resume</button><button class="btn" id="rDrop">Discard</button></div></div>`:"";
+  if($("rGo")){$("rGo").onclick=()=>route();$("rDrop").onclick=()=>{P.run=null;save();home()}}
   [...$("order").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===P.order));
   show("home");
 }
 
+const RS=8;
+const nRounds=r=>Math.ceil(r.ids.length/RS);
+const roundNo=r=>Math.floor(r.rstart/RS)+1;
+const roundIds=r=>r.ids.slice(r.rstart,Math.min(r.rstart+RS,r.ids.length));
 function start(c,m,list){
   let qs=list||(c==="f"?Q.filter(isFocus):(+c?Q.filter(q=>q.c===+c):Q));c=c==="f"?"f":+c;
   if(m==="r")qs=qs.filter(q=>st(q)==="r");
@@ -478,22 +483,55 @@ function start(c,m,list){
   if(m==="n")qs=qs.filter(q=>st(q)==="n");
   if(!qs.length)return home();
   qs=P.order==="shuffle"?shuf(qs):qs.slice().sort(lectureSort);
-  P.run={c,m,ids:qs.map(q=>q.id),i:0,res:{},cur:null,title:TITLE(c)+ML[m]+(P.order==="shuffle"?" · shuffled":"")};
-  save();ask();show("quiz");
+  P.run={c,m,ids:qs.map(q=>q.id),i:0,rstart:0,phase:"learn",rq:[],mastered:0,res:{},cur:null,title:TITLE(c)+ML[m]+(P.order==="shuffle"?" · shuffled":"")};
+  save();show("quiz");route();
 }
+function curId(){const r=P.run;return r.phase==="review"?r.rq[0]:r.ids[r.i]}
+function route(){
+  const r=P.run;if(!r)return home();
+  if(r.phase==="done")return roundDone();
+  if(r.phase==="learn"){
+    const end=Math.min(r.rstart+RS,r.ids.length);
+    if(r.i<end){show("quiz");return ask()}
+    if(r.rq.length){r.phase="review";r.cur=null;save();return reviewIntro()}
+    return roundDone();
+  }
+  if(r.rq.length){show("quiz");return ask()}
+  return roundDone();
+}
+function screen(title,sum,btns,listHTML){
+  $("dTitle").textContent=title;$("dSum").innerHTML=sum;
+  $("dBtns").innerHTML=btns.map(([id,label,pri])=>`<button class="btn${pri?" pri":""}" data-b="${id}">${label}</button>`).join("");
+  $("dList").innerHTML=listHTML||"";show("done");
+}
+function reviewIntro(){
+  const r=P.run;
+  screen(`Round ${roundNo(r)}: review time`,`<div style="background:var(--ys);grid-column:1/-1"><b>${r.rq.length}</b>to go back over. Each one keeps coming back until you get it right on the first try.</div>`,
+    [["review","Start review",1],["exit","Save and exit"]],r.rq.map(id=>rowHTML(byId[id],P.s[id]||"r")).join(""));
+}
+function roundDone(){
+  const r=P.run;r.phase="done";r.cur=null;save();
+  const ids=roundIds(r),t={g:0,y:0,r:0};ids.forEach(id=>{const v=r.res[id];if(v)t[v]++});
+  const last=r.rstart+RS>=r.ids.length;
+  const sum=`<div style="background:var(--gs)"><b>${t.g}</b>right on the first try</div><div style="background:var(--ys)"><b>${t.y}</b>yellow, now learned</div><div style="background:var(--rs)"><b>${t.r}</b>red, now learned</div>`;
+  screen(`Round ${roundNo(r)} of ${nRounds(r)} complete!`,sum,last?[["finish","See final results",1],["exit","Save and exit"]]:[["nextround",`Start round ${roundNo(r)+1}`,1],["exit","Save and exit"]],
+    ids.map(id=>rowHTML(byId[id],r.res[id]||"g")).join(""));
+}
+function nextRound(){const r=P.run;r.rstart+=RS;r.i=r.rstart;r.phase="learn";r.rq=[];save();route()}
 
 let cur=null;
 function ask(){
-  const r=P.run,q=byId[r.ids[r.i]];
+  const r=P.run,q=byId[curId()];
   let order,wrong=[];
   if(r.cur&&r.cur.id===q.id){order=r.cur.order;wrong=r.cur.wrong}
   else{order=q.tf?["True","False"]:shuf(q.o);r.cur={id:q.id,order,wrong:[]};save()}
   const opts=order.map(t=>({t,ok:t===q.o[0]}));
   cur={q,opts,miss:wrong.length,max:q.tf?1:3,done:false};
   $("qTitle").textContent=r.title;
-  $("qCount").textContent=`${r.i+1} of ${r.ids.length}`;
+  const rv=r.phase==="review",end=Math.min(r.rstart+RS,r.ids.length);
+  $("qCount").textContent=rv?`Round ${roundNo(r)} review · ${r.rq.length} left`:`Round ${roundNo(r)} of ${nRounds(r)} · ${r.i-r.rstart+1} of ${end-r.rstart}`;
   $("qProg").style.width=`${r.i/r.ids.length*100}%`;
-  $("qTag").textContent=`${CH[q.c].split(":")[0]}, slide ${q.s} · ${topicOf(q)}${isFocus(q)?" · likely on exam":""}${q.tf?" · True or False (1 try)":""}`;
+  $("qTag").textContent=`${rv?"Review · ":""}${CH[q.c].split(":")[0]}, slide ${q.s} · ${topicOf(q)}${isFocus(q)?" · likely on exam":""}${q.tf?" · True or False (1 try)":""}`;
   $("qText").textContent=q.q;
   $("opts").innerHTML=opts.map((o,i)=>`<button class="opt${wrong.includes(o.t)?" wrong":""}" data-i="${i}" ${wrong.includes(o.t)?"disabled":""}><span class="let">${"ABCD"[i]}</span><span>${esc(o.t)}</span></button>`).join("");
   $("msg").className="msg";$("msg").innerHTML="";$("next").hidden=true;
@@ -503,42 +541,60 @@ function ask(){
 function drawTries(){
   $("tries").innerHTML=cur.max===1?"1 try":`Tries: `+[0,1,2].map(i=>`<i class="dot ${i<cur.miss?"dr":"dn"}"></i>`).join("");
 }
+let actx=null;
+function ding(){
+  if(P.sound===false)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
+    [[880,0],[1318.5,.09]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(0.22,t+d+.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d+.28);
+      o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.3)});
+  }catch(e){}
+}
+function drawSound(){$("snd").textContent=P.sound===false?"Sound: off":"Sound: on";$("snd").setAttribute("aria-pressed",P.sound!==false)}
 function pick(i){
   if(!cur||cur.done)return;
   const b=$("opts").children[i];if(!b||b.disabled)return;
   const o=cur.opts[i];
-  if(o.ok){b.classList.add("right");finish(cur.miss===0?"g":"y")}
+  if(o.ok){b.classList.add("right");ding();finish(cur.miss===0?"g":"y")}
   else{
     cur.miss++;b.classList.add("wrong");b.disabled=true;drawTries();
     P.run.cur.wrong.push(o.t);save();
     if(cur.miss>=cur.max){[...$("opts").children].forEach((x,k)=>{if(cur.opts[k].ok)x.classList.add("reveal")});finish("r")}
-    else{const left=cur.max-cur.miss;$("msg").className="msg show m-t";$("msg").innerHTML=`<b>Not quite. ${left} ${left===1?"try":"tries"} left.</b>Think back to the slide and pick another answer.`}
+    else{const left=cur.max-cur.miss;$("msg").className="msg show m-t";$("msg").innerHTML=`<b>Not quite. ${left} ${left===1?"try":"tries"} left.</b>Think it through and pick another answer.`}
   }
 }
-function finish(r){
-  cur.done=true;P.s[cur.q.id]=r;P.run.res[cur.q.id]=r;P.run.cur=null;save();
+function finish(res){
+  const r=P.run,id=cur.q.id;cur.done=true;r.cur=null;
   [...$("opts").children].forEach(x=>x.disabled=true);
-  const head={g:"Correct on the first try!",y:`Correct on try ${cur.miss+1}. Marked yellow: should come back to.`,r:"Marked red: need to really study."}[r];
-  const ans=r==="r"?`<br>Correct answer: <b style="display:inline">${esc(cur.q.o[0])}</b>`:"";
-  $("msg").className="msg show m-"+r;$("msg").innerHTML=`<b>${head}</b>${esc(cur.q.e)}${ans}`;
-  $("next").hidden=false;$("next").textContent=P.run.i+1<P.run.ids.length?"Next question":"See results";$("next").focus();
+  const ans=res==="r"?`<br>Correct answer: <b style="display:inline">${esc(cur.q.o[0])}</b>`:"";
+  let head,cls=res;
+  if(r.phase==="review"){
+    r.rq.shift();
+    if(res==="g"){r.mastered++;head=`Got it! Cleared from review. ${r.rq.length?r.rq.length+" left.":"That was the last one."}`}
+    else{r.rq.push(id);head="Still learning this one. It'll come back again in this review."}
+  }else{
+    P.s[id]=res;r.res[id]=res;if(res!=="g")r.rq.push(id);r.i++;
+    head={g:"Correct on the first try!",y:`Correct on try ${cur.miss+1}. Marked yellow. It'll come back at the end of this round.`,r:"Marked red. It'll come back at the end of this round."}[res];
+  }
+  save();
+  $("msg").className="msg show m-"+cls;$("msg").innerHTML=`<b>${head}</b>${esc(cur.q.e)}${ans}`;
+  $("next").hidden=false;$("next").textContent="Continue";$("next").focus();
 }
-function next(){P.run.i++;save();if(P.run.i<P.run.ids.length)ask();else end()}
-function quit(){if(cur&&cur.done){P.run.i++;}if(P.run&&P.run.i>=P.run.ids.length)P.run=null;save();cur=null;home()}
+function next(){cur=null;route()}
+function quit(){cur=null;save();home()}
 
 function rowHTML(q,s,open){
   return `<details class="li s-${s}"${open?" open":""}><summary><i class="dot d${s}" style="margin-top:5px"></i><div><p>${esc(q.q)}</p><p class="a">${CH[q.c].split(":")[0]}, slide ${q.s} · ${topicOf(q)}</p></div></summary><div class="ex"><b>Answer:</b> ${esc(q.o[0])}<br>${esc(q.e)}</div></details>`;
 }
 function end(){
   const r=P.run,qs=r.ids.map(id=>byId[id]),t={g:0,y:0,r:0};qs.forEach(q=>{const v=r.res[q.id];if(v)t[v]++});
-  const total=t.g+t.y+t.r;
-  $("dTitle").textContent=`Round complete: ${t.g} of ${total} right on the first try`;
-  $("dSum").innerHTML=`<div style="background:var(--gs)"><b>${t.g}</b>Got it</div><div style="background:var(--ys)"><b>${t.y}</b>Should come back to</div><div style="background:var(--rs)"><b>${t.r}</b>Need to really study</div>`;
-  const ord={r:0,y:1,g:2},missed=qs.filter(q=>"ry".includes(r.res[q.id]));
-  $("dList").innerHTML=qs.filter(q=>r.res[q.id]).sort((a,b)=>ord[r.res[a.id]]-ord[r.res[b.id]]||lectureSort(a,b)).map(q=>rowHTML(q,r.res[q.id])).join("");
-  $("dRetry").disabled=!missed.length;
-  $("dRetry").onclick=()=>start(0,"retry",missed);
-  P.run=null;save();show("done");
+  const total=t.g+t.y+t.r,ord={r:0,y:1,g:2};
+  const sum=`<div style="background:var(--gs)"><b>${t.g}</b>right on the first try</div><div style="background:var(--ys)"><b>${t.y}</b>should come back to</div><div style="background:var(--rs)"><b>${t.r}</b>need to really study</div>`;
+  const list=qs.filter(q=>r.res[q.id]).sort((a,b)=>ord[r.res[a.id]]-ord[r.res[b.id]]||lectureSort(a,b)).map(q=>rowHTML(q,r.res[q.id])).join("");
+  const missed=qs.filter(q=>"ry".includes(r.res[q.id]));
+  P.run=null;save();
+  screen(`All done: ${t.g} of ${total} right on the first try`,sum,[...(missed.length?[["retry",`Practice my ${missed.length} red + yellow again`,1]]:[]),["home","Back to chapters",!missed.length]],list);
+  $("dBtns").dataset.missed=missed.map(q=>q.id).join(",");
 }
 
 function summary(){
@@ -591,12 +647,18 @@ document.addEventListener("click",e=>{
   const f=e.target.closest("[data-f]");if(f){filt=f.dataset.f;return list()}
   const ob=e.target.closest("[data-o]");if(ob){P.order=ob.dataset.o;save();return home()}
 });
-$("next").onclick=next;$("quit").onclick=quit;$("dHome").onclick=home;$("lHome").onclick=home;$("sHome").onclick=home;
+$("next").onclick=next;$("quit").onclick=quit;
+$("snd").onclick=()=>{P.sound=P.sound===false;save();drawSound();if(P.sound!==false)ding()};drawSound();
+$("dBtns").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;const k=b.dataset.b;
+  if(k==="review")return route();if(k==="nextround")return nextRound();if(k==="finish")return end();
+  if(k==="exit"||k==="home")return home();
+  if(k==="retry"){const ids=$("dBtns").dataset.missed.split(",");return start(0,"retry",ids.map(id=>byId[id]))}};$("lHome").onclick=home;$("sHome").onclick=home;
 $("goList").onclick=list;$("goSum").onclick=summary;$("goMove").onclick=openMove;
 $("goReset").onclick=()=>$("modal").classList.add("show");
 $("mNo").onclick=()=>$("modal").classList.remove("show");
 $("mYes").onclick=()=>{P.s={};P.run=null;save();$("modal").classList.remove("show");home()};
 document.addEventListener("keydown",e=>{
+  if(!$("done").hidden&&e.key==="Enter"){const b=$("dBtns").querySelector(".pri");if(b){e.preventDefault();b.click()}return}
   if($("quiz").hidden||!cur)return;
   const k=e.key.toUpperCase();
   if(cur.done&&k==="ENTER"){e.preventDefault();return next()}
