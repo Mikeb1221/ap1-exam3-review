@@ -154,7 +154,7 @@ textarea{width:100%;min-height:110px;font:15px/1.4 ui-monospace,monospace;border
     <section id="home">
       <div id="resume"></div>
       <div class="row"><h2>Pick a chapter</h2>
-        <div class="btns"><button class="btn pri" id="goSum">My study summary</button><button class="btn" id="goList">Question list</button><button class="btn" id="goMove">Move progress</button><button class="btn" id="goReset">Reset</button></div></div>
+        <div class="btns"><button class="btn pri" id="goSum">My study summary</button><button class="btn" id="goList">Question list</button><button class="btn" id="goMove">Use on another device</button><button class="btn" id="goReset">Reset</button></div></div>
       <div class="opts-row"><span>Question order:</span><span class="seg" id="order"><button data-o="lecture">Lecture order (like the exam)</button><button data-o="shuffle">Shuffled</button></span>
       <span>Your progress saves automatically in this browser.</span></div>
       <div class="grid" id="cards"></div>
@@ -202,10 +202,13 @@ textarea{width:100%;min-height:110px;font:15px/1.4 ui-monospace,monospace;border
   </div>
 </main>
 
-<div class="modal" id="move"><div style="max-width:520px"><h3 style="font-size:22px;margin-bottom:8px">Move progress to another device</h3>
-<p style="margin:0 0 8px">Copy this code. On your other device, open this site, tap Move progress, paste the code here, and tap Load.</p>
-<textarea id="mvCode" aria-label="Progress code"></textarea><p class="note" id="mvNote"></p>
-<div class="btns" style="margin-top:10px"><button class="btn pri" id="mvCopy">Copy my code</button><button class="btn" id="mvLoad">Load pasted code</button><button class="btn" id="mvClose">Close</button></div></div></div>
+<div class="modal" id="move"><div style="max-width:540px;max-height:90vh;overflow:auto"><h3 style="font-size:22px;margin-bottom:8px">Take your progress to another device</h3>
+<p style="margin:0 0 8px"><b>1.</b> Tap <b>Copy my sync link</b>. <b>2.</b> Text or email it to yourself. <b>3.</b> Open the link on your other device and tap <b>Load it</b>. Your colors and troubled list come with it.</p>
+<p class="note" style="margin:0 0 8px">Do this each time you switch devices. Loading replaces that device's colors with these.</p>
+<textarea id="mvCode" aria-label="Sync link or code" style="min-height:90px"></textarea><p class="note" id="mvNote"></p>
+<div class="btns" style="margin-top:10px"><button class="btn pri" id="mvCopy">Copy my sync link</button><button class="btn" id="mvLoad">Load a pasted link or code</button><button class="btn" id="mvClose">Close</button></div></div></div>
+<div class="modal" id="syncAsk"><div style="max-width:460px"><h3 style="font-size:22px;margin-bottom:8px">Load progress from this link?</h3><p id="syncInfo" style="margin:0 0 14px"></p>
+<div class="btns"><button class="btn pri" id="syncYes">Load it</button><button class="btn" id="syncNo">Not now</button></div></div></div>
 <div class="modal" id="modal"><div><p>Erase all your green, yellow and red marks and start fresh?</p><div class="btns"><button class="btn warn" id="mYes">Yes, reset</button><button class="btn" id="mNo">Cancel</button></div></div></div>
 
 <script>
@@ -650,17 +653,33 @@ function list(){
 }
 
 /* ---------- move progress between devices ---------- */
-function openMove(){
-  $("mvCode").value="AP3:"+btoa(JSON.stringify(P.s));$("mvNote").textContent="";$("move").classList.add("show");
+const SORDER=Q.slice().sort((x,y)=>x.k-y.k);
+function makeCode(){return "AP3."+SORDER.map(q=>("ngyr".indexOf(st(q))+(P.tr[q.id]?4:0)).toString()).join("")}
+function makeLink(){return location.origin+location.pathname+"#sync="+makeCode()}
+function parseCode(v){
+  v=(v||"").trim();const m=v.match(/AP3\.([0-7]+)/);
+  if(m){const d=m[1];if(d.length!==SORDER.length)throw 0;const s={},tr={};
+    SORDER.forEach((q,i)=>{const n=+d[i],k="ngyr"[n%4];if(k!=="n")s[q.id]=k;if(n>=4)tr[q.id]=1});return{s,tr}}
+  if(v.startsWith("AP3:")){const s0=JSON.parse(atob(v.slice(4))),s={},tr={};
+    for(const[k,x]of Object.entries(s0))if(byId[k]&&"gyr".includes(x)){s[k]=x;if(x!=="g")tr[k]=1}return{s,tr}}
+  throw 0;
 }
-$("mvCopy").onclick=async()=>{const v=$("mvCode").value;try{await navigator.clipboard.writeText(v);$("mvNote").textContent="Copied. Paste it on your other device."}catch(e){$("mvCode").select();$("mvNote").textContent="Press Ctrl+C (or long-press and Copy) to copy the selected code."}};
-$("mvLoad").onclick=()=>{
-  const v=$("mvCode").value.trim();
-  try{if(!v.startsWith("AP3:"))throw 0;const s=JSON.parse(atob(v.slice(4)));if(typeof s!=="object")throw 0;
-    const clean={};for(const[k,x]of Object.entries(s))if(byId[k]&&"gyr".includes(x))clean[k]=x;
-    P.s=clean;save();$("mvNote").textContent=`Loaded ${Object.keys(clean).length} answers.`;home();
-  }catch(e){$("mvNote").textContent="That code didn't work. Make sure you pasted the whole thing, starting with AP3:"}
-};
+function applyCode(p){P.s=p.s;P.tr=Object.assign({},P.tr,p.tr);save()}
+function openMove(){$("mvCode").value=makeLink();$("mvNote").textContent="";$("move").classList.add("show")}
+$("mvCopy").onclick=async()=>{const v=makeLink();$("mvCode").value=v;try{await navigator.clipboard.writeText(v);$("mvNote").textContent="Copied! Now text or email it to yourself."}catch(e){$("mvCode").select();$("mvNote").textContent="Long-press the link above and tap Copy."}};
+$("mvLoad").onclick=()=>{try{const p=parseCode($("mvCode").value);applyCode(p);$("mvNote").textContent=`Loaded ${Object.keys(p.s).length} answers.`;home()}catch(e){$("mvNote").textContent="That didn't work. Paste the whole link or code."}};
+let pendingSync=null;
+function checkSyncLink(){
+  const hs=location.hash||"";if(!hs.startsWith("#sync="))return;
+  try{pendingSync=parseCode(hs.slice(6))}catch(e){pendingSync=null}
+  try{history.replaceState(null,"",location.pathname)}catch(e){}
+  if(!pendingSync)return;
+  const n=Object.keys(pendingSync.s).length,c={g:0,y:0,r:0};Object.values(pendingSync.s).forEach(v=>c[v]++);
+  $("syncInfo").textContent=`This link has ${n} answered questions (${c.g} green, ${c.y} yellow, ${c.r} red) and ${Object.keys(pendingSync.tr).length} troubled ones. Loading replaces the colors on this device.`;
+  $("syncAsk").classList.add("show");
+}
+$("syncYes").onclick=()=>{if(pendingSync)applyCode(pendingSync);pendingSync=null;$("syncAsk").classList.remove("show");home()};
+$("syncNo").onclick=()=>{pendingSync=null;$("syncAsk").classList.remove("show")};
 $("mvClose").onclick=()=>$("move").classList.remove("show");
 
 document.addEventListener("click",e=>{
@@ -689,7 +708,7 @@ document.addEventListener("keydown",e=>{
   const i="ABCD".indexOf(k)>=0?"ABCD".indexOf(k):"1234".indexOf(k);
   if(i>=0&&i<cur.opts.length&&!cur.done){e.preventDefault();pick(i)}
 });
-home();
+home();checkSyncLink();
 
 }
 </script>
