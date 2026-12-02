@@ -172,7 +172,7 @@ textarea{width:100%;min-height:110px;font:15px/1.4 ui-monospace,monospace;border
           <div class="qfoot">
             <button class="btn pri" id="next" hidden>Continue</button>
             <span class="btns"><button class="btn" id="quit">Save and exit</button><button class="btn" id="snd" aria-pressed="true">Sound: on</button></span>
-            <span class="hint" id="kbd">Rounds of 8. Missed ones come back until you get them. Keys: A to D, Enter.</span>
+            <span class="hint" id="kbd">Rounds of 8. Missed ones come back until you get them. Correct answers move on by themselves. Keys: A to D.</span>
           </div>
         </div>
       </div>
@@ -582,15 +582,22 @@ function finish(res){
     else{r.rq.push(id);head="Still learning this one. It'll come back again in this review."}
   }else{
     P.s[id]=res;r.res[id]=res;if(res!=="g")r.rq.push(id);r.i++;
-    head={g:"Correct on the first try!",y:`Correct on try ${cur.miss+1}. Marked yellow. It'll come back at the end of this round.`,r:"Marked red. It'll come back at the end of this round."}[res];
+    head={g:"Correct!",y:`Correct on try ${cur.miss+1}. Marked yellow, it'll come back at the end of this round.`,r:"Marked red. It'll come back at the end of this round."}[res];
   }
   save();
+  if(res!=="r"){
+    // correct: stay green ~1.2s, then move on automatically
+    $("msg").className="msg show m-"+cls;$("msg").innerHTML=`<b>${head}</b>`;
+    $("next").hidden=true;clearTimeout(advT);advT=setTimeout(next,1200);
+    return;
+  }
   $("msg").className="msg show m-"+cls;$("msg").innerHTML=`<b>${head}</b>${esc(cur.q.e)}${ans}`;
   $("next").hidden=false;$("next").textContent="Continue";$("next").focus({preventScroll:true});
   try{$("next").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}catch(e){}
 }
-function next(){cur=null;route()}
-function quit(){cur=null;save();home()}
+let advT=0;
+function next(){clearTimeout(advT);cur=null;route()}
+function quit(){clearTimeout(advT);cur=null;save();home()}
 
 function rowHTML(q,s,open){
   return `<details class="li s-${s}"${open?" open":""}><summary><i class="dot d${s}" style="margin-top:5px"></i><div><p>${esc(q.q)}</p><p class="a">${CH[q.c].split(":")[0]}, slide ${q.s} · ${topicOf(q)}</p></div></summary><div class="ex"><b>Answer:</b> ${esc(q.o[0])}<br>${esc(q.e)}</div></details>`;
