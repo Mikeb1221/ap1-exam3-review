@@ -154,9 +154,9 @@ textarea{width:100%;min-height:110px;font:15px/1.4 ui-monospace,monospace;border
     <section id="home">
       <div id="resume"></div>
       <div class="row"><h2>Pick a chapter</h2>
-        <div class="btns"><button class="btn pri" id="goSum">My study summary</button><button class="btn" id="goList">Question list</button><button class="btn" id="goMove">Use on another device</button><button class="btn" id="goReset">Reset</button></div></div>
+        <div class="btns"><button class="btn pri" id="goSum">My study summary</button><button class="btn" id="goList">Question list</button><button class="btn" id="goAcct" hidden>Sign in to sync</button><button class="btn" id="goMove">Use on another device</button><button class="btn" id="goReset">Reset</button></div></div>
       <div class="opts-row"><span>Question order:</span><span class="seg" id="order"><button data-o="lecture">Lecture order (like the exam)</button><button data-o="shuffle">Shuffled</button></span>
-      <span>Your progress saves automatically in this browser.</span></div>
+      <span id="saveNote">Your progress saves automatically in this browser.</span></div>
       <div class="grid" id="cards"></div>
     </section>
 
@@ -207,6 +207,13 @@ textarea{width:100%;min-height:110px;font:15px/1.4 ui-monospace,monospace;border
 <p class="note" style="margin:0 0 8px">Do this each time you switch devices. Loading replaces that device's colors with these.</p>
 <textarea id="mvCode" aria-label="Sync link or code" style="min-height:90px"></textarea><p class="note" id="mvNote"></p>
 <div class="btns" style="margin-top:10px"><button class="btn pri" id="mvCopy">Copy my sync link</button><button class="btn" id="mvLoad">Load a pasted link or code</button><button class="btn" id="mvClose">Close</button></div></div></div>
+<div class="modal" id="acct"><div style="max-width:440px"><h3 style="font-size:22px;margin-bottom:8px" id="acTitle">Sign in to sync</h3>
+<div id="acForm"><p style="margin:0 0 12px">Use your first name and a 4-digit PIN. Use the same two on any device and your progress follows you. New name + PIN? It makes a new save.</p>
+<label style="display:block;font-weight:700;margin-bottom:4px" for="acName">First name</label><input id="acName" autocomplete="given-name" style="width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:10px">
+<label style="display:block;font-weight:700;margin-bottom:4px" for="acPin">4-digit PIN</label><input id="acPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" style="width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);letter-spacing:6px">
+<p class="note">Pick a PIN that's hard to guess. Anyone with the same name and PIN can open that save.</p></div>
+<p id="acMsg" class="note" style="min-height:1.2em"></p>
+<div class="btns" style="margin-top:8px"><button class="btn pri" id="acGo">Sign in</button><button class="btn" id="acOut" hidden>Sign out</button><button class="btn" id="acClose">Close</button></div></div></div>
 <div class="modal" id="syncAsk"><div style="max-width:460px"><h3 style="font-size:22px;margin-bottom:8px">Load progress from this link?</h3><p id="syncInfo" style="margin:0 0 14px"></p>
 <div class="btns"><button class="btn pri" id="syncYes">Load it</button><button class="btn" id="syncNo">Not now</button></div></div></div>
 <div class="modal" id="modal"><div><p>Erase all your green, yellow and red marks and start fresh?</p><div class="btns"><button class="btn warn" id="mYes">Yes, reset</button><button class="btn" id="mNo">Cancel</button></div></div></div>
@@ -456,7 +463,7 @@ try{const raw=localStorage.getItem(KEY);if(raw)P=Object.assign(P,JSON.parse(raw)
 if(P.run&&P.run.rstart===undefined)P.run=null;
 if(!P.tr){P.tr={};for(const[k,v]of Object.entries(P.s||{}))if(v==="y"||v==="r")P.tr[k]=1}
 const isTr=q=>!!P.tr[q.id];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const save=()=>{P.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){};try{cloudPush()}catch(e){}};
 const st=q=>P.s[q.id]||"n";
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -483,6 +490,7 @@ function home(){
   $("resume").innerHTML=r&&r.ids&&r.rstart!==undefined?`<div class="resume"><div><b>Pick up where you left off</b><div class="sub" style="color:var(--mute)">${esc(r.title)}: round ${roundNo(r)} of ${nRounds(r)}${r.phase==="review"?", reviewing missed ones":""}</div></div><div class="btns"><button class="btn pri" id="rGo">Resume</button><button class="btn" id="rDrop">Discard</button></div></div>`:"";
   if($("rGo")){$("rGo").onclick=()=>route();$("rDrop").onclick=()=>{P.run=null;save();home()}}
   [...$("order").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===P.order));
+  if(typeof drawAcct==="function"&&$("goAcct"))try{drawAcct()}catch(e){}
   show("home");
 }
 
@@ -708,7 +716,73 @@ document.addEventListener("keydown",e=>{
   const i="ABCD".indexOf(k)>=0?"ABCD".indexOf(k):"1234".indexOf(k);
   if(i>=0&&i<cur.opts.length&&!cur.done){e.preventDefault();pick(i)}
 });
-home();checkSyncLink();
+
+/* ---------- cloud sync: first name + 4-digit PIN (Firestore REST) ---------- */
+const FB=null; // filled in once the Firebase project exists: {apiKey:"...",projectId:"..."}
+const AKEY=KEY+"-acct";
+let ACCT=null;try{ACCT=JSON.parse(localStorage.getItem(AKEY)||"null")}catch(e){}
+let pushT=0,pushing=false,pushAgain=false;
+const docURL=id=>`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/progress/${id}?key=${FB.apiKey}`;
+async function hashId(name,pin){const b=new TextEncoder().encode("ap1x3|"+name.trim().toLowerCase()+"|"+pin);const d=await crypto.subtle.digest("SHA-256",b);return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function cloudGet(id){const r=await fetch(docURL(id));if(r.status===404)return null;if(!r.ok)throw new Error("get "+r.status);const j=await r.json();return JSON.parse(j.fields.d.stringValue)}
+async function cloudPut(id,data){const r=await fetch(docURL(id),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{d:{stringValue:JSON.stringify(data)},t:{integerValue:String(data.t||Date.now())}}})});if(!r.ok)throw new Error("put "+r.status)}
+const snap=()=>({s:P.s,tr:P.tr,run:P.run,order:P.order,sound:P.sound,t:P.t});
+function merge(remote){
+  // newer side wins for colors; anything only one side has is kept; troubled list is combined
+  const rNew=(remote.t||0)>=(P.t||0),base=rNew?remote:P,other=rNew?P:remote;
+  P.s=Object.assign({},other.s||{},base.s||{});
+  P.tr=Object.assign({},other.tr||{},base.tr||{});
+  P.run=base.run!==undefined?base.run:other.run;
+  if(base.order)P.order=base.order;if(base.sound!==undefined)P.sound=base.sound;
+  P.t=Math.max(remote.t||0,P.t||0);
+}
+function setNote(t){const n=$("saveNote");if(n)n.textContent=t}
+function drawAcct(){
+  const on=!!FB;$("goAcct").hidden=!on;if(!on)return;
+  $("goAcct").textContent=ACCT?`Synced as ${ACCT.name}`:"Sign in to sync";
+  if(ACCT)setNote(`Signed in as ${ACCT.name}. Progress saves to your account and this browser.`);
+  else setNote("Your progress saves in this browser. Sign in to use it on other devices.");
+}
+function cloudPush(){
+  if(!FB||!ACCT)return;clearTimeout(pushT);
+  pushT=setTimeout(async()=>{
+    if(pushing){pushAgain=true;return}pushing=true;
+    try{await cloudPut(ACCT.id,snap());if(!$("home").hidden)drawAcct()}catch(e){setNote("Couldn't reach your account just now. Saved in this browser, will retry.")}
+    pushing=false;if(pushAgain){pushAgain=false;cloudPush()}
+  },1500);
+}
+async function cloudPull(){
+  if(!FB||!ACCT)return;
+  try{const r=await cloudGet(ACCT.id);if(r){merge(r);try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(!$("home").hidden)home()}cloudPush()}
+  catch(e){setNote("Couldn't reach your account just now. Using this browser's progress.")}
+}
+function openAcct(){
+  $("acMsg").textContent="";$("acForm").hidden=!!ACCT;$("acGo").hidden=!!ACCT;$("acOut").hidden=!ACCT;
+  $("acTitle").textContent=ACCT?`Signed in as ${ACCT.name}`:"Sign in to sync";
+  if(ACCT)$("acMsg").textContent="Your progress saves to your account automatically.";
+  $("acct").classList.add("show");if(!ACCT)setTimeout(()=>$("acName").focus(),50);
+}
+$("goAcct").onclick=openAcct;$("acClose").onclick=()=>$("acct").classList.remove("show");
+$("acOut").onclick=()=>{ACCT=null;try{localStorage.removeItem(AKEY)}catch(e){}$("acct").classList.remove("show");drawAcct()};
+$("acGo").onclick=async()=>{
+  const name=$("acName").value.trim(),pin=$("acPin").value.trim();
+  if(!name)return $("acMsg").textContent="Type your first name.";
+  if(!/^\d{4}$/.test(pin))return $("acMsg").textContent="The PIN must be exactly 4 digits.";
+  $("acGo").disabled=true;$("acMsg").textContent="Signing in...";
+  try{
+    const id=await hashId(name,pin),r=await cloudGet(id);
+    ACCT={name:name.charAt(0).toUpperCase()+name.slice(1),id};try{localStorage.setItem(AKEY,JSON.stringify(ACCT))}catch(e){}
+    if(r)merge(r);
+    try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}
+    await cloudPut(id,snap());
+    $("acMsg").textContent=r?"Welcome back! Your saved progress is loaded.":"New save created. This device's progress is in it now.";
+    $("acPin").value="";setTimeout(()=>{$("acct").classList.remove("show");home()},900);
+  }catch(e){$("acMsg").textContent="Couldn't connect. Check your internet and try again."}
+  $("acGo").disabled=false;
+};
+$("acPin").addEventListener("keydown",e=>{if(e.key==="Enter")$("acGo").click()});
+
+home();checkSyncLink();drawAcct();cloudPull();
 
 }
 </script>
